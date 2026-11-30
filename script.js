@@ -17,9 +17,9 @@ function getComputerChoice () {
     return getChoice(choice);
 }
 
-
-for(let i = 0; i < 100; i++){
-    console.log(getComputerChoice());
+function getHumanChoice () {
+    let choice  = prompt("Please enter a choice (rock, paper, or scissors): ");
+    choice = choice.toLowerCase();
 }
 
 
