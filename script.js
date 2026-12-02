@@ -62,20 +62,5 @@ function playRound(){
     console.log("You: " + humanScore + " Computer: " + computerScore);
 }
 
-function playGame(){
-    console.log("The Rock Paper Scissors game shall commence! This is a best of five rounds. Let's get started: ");
-    for(let i = 1; i <= 5; i++)
-    {
-        console.log("Round " + i + " start!");
-        playRound();
-    }
-    if(humanScore > computerScore){
-        console.log("You beat the machine! Congrats, champ.");
-    } else if (computerScore > humanScore){
-        console.log("The machines won this time. Don't feel too bad, it was just luck, anyway.");
-    } else {
-        console.log("A tie? Well, I suppose that is possible. Perfectly balanced, and everything.");
-    }
-}
 
 playGame();
