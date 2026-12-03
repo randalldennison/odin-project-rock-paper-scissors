@@ -33,7 +33,7 @@ buttons.forEach( btn => {
 const display = document.querySelector(".display");
 
 function playRound(){
-    
+    clearContainer();
     const displayChoice = document.createElement("h3");
     const displayResults = document.createElement("h3");
     const displayScore = document.createElement("h3");
@@ -65,12 +65,30 @@ function playRound(){
         displayResults.textContent = "Scissors beats paper! You win."
         humanScore++;
     }
-    displayScore.textContent = "Current Score\n" + "You: " + humanScore + " Computer: " + computerScore
+    displayScore.textContent = "Current Score" + "You: " + humanScore + " Computer: " + computerScore
     display.appendChild(displayChoice);
     display.appendChild(displayResults);
     display.appendChild(displayScore);
+    checkWinner();
 }
 
-function playGame(){
-    console.log()
+function clearContainer(){
+    display.replaceChildren();
+}
+
+function checkWinner(){
+    const displayWinner = document.createElement("h3");
+    if(humanScore == 5){
+        displayWinner.textContent = `You win with a score of ${humanScore} 
+        Please click one of the buttons to play again`;
+        humanScore = 0;
+        computerScore = 0;
+        display.appendChild(displayWinner);
+    } else if(computerScore == 5){
+        displayWinner.textContent = `The computer won with a score of ${computerScore}
+        Please click one of the buttons to play again`;
+        humanScore = 0;
+        computerScore = 0;
+        display.appendChild(displayWinner);
+    }
 }
